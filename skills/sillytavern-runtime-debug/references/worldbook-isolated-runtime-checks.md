@@ -1,64 +1,64 @@
-# E07：世界书最小隔离验证与观察记录
+# E07: Minimal Isolated Worldbook Checks and Observation Records
 
-本节沿用 [runtime-debug](../SKILL.md)的真实宿主边界，不建立另一套验收工程。先用[共享基础](../../consult-tavernweave-library/references/sillytavern-runtime-foundations.md)的纯文字桥梁回合，再按项目实际采用的能力选择下表用例。纯原生项目不安装模板或 MVU，纯文字项目不必跑全部矩阵。
+This section follows the same live-host verification boundaries as [Runtime Debugging](../SKILL.md) and does not establish a separate acceptance process. Start with the plain-text bridge turn in the [Shared Baseline](../../consult-tavernweave-library/references/sillytavern-runtime-foundations.md), then select cases from the table below based on the capabilities the project actually uses. For a native-only project, do not install templates or MVU. A plain-text project does not need to run the entire matrix.
 
-## 运行前置与当前状态
+## Runtime Prerequisites and Current Status
 
-- 先完成 [E03](../../sillytavern-api-reference/references/worldbook-version-verification.md)中用例所需的版本、配置、来源与待验契约；获得具体环境、导入/写入范围及必要调用费用授权。
-- 使用新建隔离聊天/测试书和自写短文，记录基线与候选的独立身份。只打开所选依赖；关闭原生递归。不把六类 EJS 场景当作唯一实现，也不套用固定 order、品牌深度或关键词数量配额。
-- 只运行获准的自写隔离材料，不执行外部整卡、预设脚本或浮动远程依赖，不改真实存档制造错误。隔离夹具也不是安装、全卡执行或付费调用许可。
-- **本次环境未核验，真实酒馆运行待验证，模型调用未进行。** 随包 [静态夹具](../tests/fixtures/worldbook-isolated-contract.json)是新写的 JSON 数据，没有 EJS、宿主脚本或远程导入；仓库测试只证明所声明设计规则自洽，不证明模板运行。
+- First complete the version, configuration, source, and contract details required for the cases in [E03](../../sillytavern-api-reference/references/worldbook-version-verification.md). Obtain authorization for the specific environment, the scope of imports and writes, and any necessary call costs.
+- Use a newly created isolated chat and test worldbook with short text you wrote yourself. Record distinct identities for the baseline and the candidate. Enable only the selected dependencies and turn off native recursion. Do not treat the six EJS scenarios as the only possible implementation or impose a fixed order, a brand-specific depth, or a keyword quota.
+- Run only authorized, self-authored isolation materials. Do not execute external full cards, preset scripts, or unpinned remote dependencies, and do not modify real saves to induce errors. An isolated fixture does not grant permission to install anything, run a full card, or make paid calls.
+- **The environment has not been verified, execution in a live SillyTavern host remains pending, and no model calls have been made.** The bundled [Static Fixture](../tests/fixtures/worldbook-isolated-contract.json) is newly written JSON data with no EJS, host scripts, or remote imports. The repository test establishes only that the stated design rules are internally consistent. It does not verify template execution.
 
-## 最小用例集合
+## Minimal Set of Test Cases
 
-| 用例 | 隔离输入/变化 | 必须观察 |
+| Case | Isolated Input or Variation | Required Observations |
 | --- | --- | --- |
-| 原生命中/未命中 | 可靠水位事实 + 桥梁规则；一个命中关键词、一个不命中 | 原生入口与最终请求相应片段，未命中不假装执行条件 |
-| 条件真/假/缺值 | 同一已可达入口的水位为涨水、正常、缺失 | 条件值与输出分别记录；缺值不自动等同 false 或正常水位 |
-| 入口不可达 | 条件材料为真，但入口未被选中 | 条件未执行、没有输出；不能只改条件表达式诊断 |
-| 显式读取 | 明确存在、禁用、缺失的三个目标 | 实际书/UID、返回值/失败、输出和最终请求；禁用读取不支持就如实记录 |
-| 状态/聊天冲突 | 状态指向当前时代，消息只谈另一时代 | 按已选优先级解释选中项；不能把提及当作迁移状态 |
-| 初始化与一致性 | 缺值、未开始/待初始化、章节点和时期不符 | 明确阻塞或已批准降级；没有无意义的动态目标 |
-| 写入失败 | 在隔离作用域使写入被拒绝或返回失败 | 原状态保留、失败可见、依赖它的生成停止；生成开始不证明写成功 |
-| 交界重复 | 同义别名、两个控制器、原生+模板同时候选同一内容 | 全局身份仲裁后，实际最终请求仅保留应有的一份 |
-| 预算 | 可选项超额；必要内容自身超额 | 优先级与省略原因、完整规则、最终分词；必要项放不下明确失败 |
-| 只读投影 | 有效 0、false、缺失以及要折叠的模块 | 投影保留字段语义/必要标记，完整存储前后未变 |
+| Native hit/miss | Reliable water-level fact + bridge rule, with one matching keyword and one nonmatching keyword | The native entry and the corresponding excerpt of the final request. Do not record a condition as evaluated when there was no hit. |
+| Condition true/false/missing | Use the same reachable entry with rising, normal, and missing water levels | Record the condition value and output separately. Do not automatically treat a missing value as false or as a normal water level. |
+| Unreachable entry | The condition is true given the input, but the entry is not selected | The condition does not run and there is no output. Do not diagnose the issue by changing only the condition expression. |
+| Explicit read | Three targets: one confirmed to exist, one disabled, and one missing | The actual worldbook and UID, return value or failure, output, and final request. If reading a disabled target is unsupported, record that limitation. |
+| State/chat conflict | State points to the current era while the message discusses only a different era | Explain the selection using the chosen precedence. Do not treat a mention as a state transition. |
+| Initialization and consistency | Missing value, not started or awaiting initialization, and a chapter node that disagrees with the era | Record an explicit block or an approved fallback. No meaningless dynamic targets. |
+| Write failure | Make a write fail or be rejected within the isolated scope | The original state is preserved, the failure is visible, and generation that depends on the write stops. The start of generation does not prove that the write succeeded. |
+| Duplicate content across boundaries | Synonymous aliases, two controllers, or native and template paths both nominating the same content | After resolving identity across all sources, the actual final request contains only the single intended copy. |
+| Budget | Optional items exceed the budget. Required content alone exceeds the budget. | Record priorities, reasons for omissions, the complete rules, and the final tokenization. Report an explicit failure if the required content cannot fit. |
+| Read-only projection | Valid 0, false, a missing value, and modules to collapse | The projection preserves field semantics and required markers. The complete stored state is unchanged before and after. |
 
-用例可以先验证请求组装，不发送给模型。若宿主不能安全捕获实际待发送请求，应记录捕获受阻；不要把普通页面预览当成该请求，也不要擅自触发收费生成。
+You can first verify request assembly without sending the request to a model. If the host cannot safely capture the actual outgoing request, record that capture was blocked. Do not use an ordinary page preview as evidence of that request or trigger billable generation without authorization.
 
-采用 MVU 时，还须验证初始化/schema 成功，并检查已有状态的读取、有效补丁与无效补丁的处理、解析/校验/回写各层结果，以及 UI 与下一轮如何使用状态。schema 拒绝不能写成“已经更新”。采用 UI 时，只检查按钮的动作是页面切换、写入还是发消息，并追踪其数据链；不增加 UI 文案案例。
+When using MVU, also verify successful initialization and schema setup. Check how existing state is read, how valid and invalid patches are handled, the results at each stage of parsing, validation, and writing back, and how the UI and the next turn use the state. A schema rejection must not be recorded as “已经更新” (“already updated”). When using a UI, only check whether each button switches pages, writes data, or sends a message, and trace the data path for that action. Do not add test cases for UI copy.
 
-## 同一观察记录贯穿到下一轮
+## Carry the Same Observation Record Through the Next Turn
 
-在项目原有证据位置保存记录，使用 [空白记录](../tests/fixtures/worldbook-runtime-observation.pending.json)的字段或等效格式；每个用例与每次复测有独立记录，基线和候选不覆盖。
+Save records in the project's existing evidence location using the fields in the [Blank Record](../tests/fixtures/worldbook-runtime-observation.pending.json) or an equivalent format. Keep a separate record for each case and each retest, and preserve both the baseline and candidate records.
 
-| 字段 | 记录内容 |
+| Field | What to Record |
 | --- | --- |
-| `caseId / artifact / baselineArtifact` | 用例、候选及基线的确定版本/hash；记录来自哪个入口 |
-| `environment / authorization` | 宿主、参与扩展版本、浏览器、配置，获准操作/额度；不存凭证 |
-| `input` | 状态快照、实际消息窗口及角色、会话/消息/候选身份；用隔离数据 |
-| `expected` | 合同要求，与实测严格分开；例如缺值时阻塞而非猜水位 |
-| `observed.entry / condition / target / read` | 入口到达、条件真/假/缺失/未执行、目标书名/UID/名称及实际返回/错误 |
-| `observed.output / finalRequest` | 输出字符数/标记；真正最终请求的证据引用、接收模型、片段或未捕获原因；token含分词器与范围 |
-| `observed.stateBefore / stateAfter / nextRequest` | 写入前后同域状态、投影不改存储证据、下一轮相关输入 |
-| `observed.selectionBefore / selectionAfter / ui` | 当前会话/消息/swipe、UI读取的身份与动作性质；不适用写明原因 |
-| `runtimeStatus / runtimeBlockers` | 运行组装的 `not-run`、`blocked`、`pass`、`fail`与运行侧缺口 |
-| `modelStatus / modelBlockers` | 模型行为的独立状态与模型侧缺口，例如等待调用授权；不得混入运行侧 |
+| `caseId / artifact / baselineArtifact` | The test case, exact candidate and baseline versions or hashes, and the entry point the record came from |
+| `environment / authorization` | Host, participating extension versions, browser, configuration, and authorized operations and allowance. Do not store credentials. |
+| `input` | State snapshot, actual message window and message roles, and chat, message, and candidate identities. Use isolated data. |
+| expected | Contract requirements, kept strictly separate from actual observations. For example, a missing value blocks execution instead of prompting a guess about the water level. |
+| `observed.entry / condition / target / read` | Whether the entry point was reached, whether the condition was true, false, missing, or not evaluated, the target worldbook name, UID, and entry name, and the actual return value or error |
+| `observed.output / finalRequest` | Output character count and markers. Evidence reference for the actual final request, the receiving model, and the excerpt or reason capture was unavailable. For token counts, include the tokenizer and counting scope. |
+| `observed.stateBefore / stateAfter / nextRequest` | State before and after the write within the same scope, evidence that projection leaves storage unchanged, and relevant inputs to the next turn |
+| `observed.selectionBefore / selectionAfter / ui` | Current chat, message, and swipe, the identity the UI reads, and the type of action it performs. If this does not apply, record why. |
+| `runtimeStatus / runtimeBlockers` | The `not-run`, `blocked`, `pass`, and `fail` for runtime assembly, plus any gaps on the runtime side |
+| `modelStatus / modelBlockers` | The separate model behavior status and any gaps on the model side, such as pending call authorization. Do not mix these into the runtime record. |
 
-未执行的 observed 字段保持 null，不能把 expected 复制进去充当实测。空串是一次具体读取结果，不能与未读混用。若运行失败，保留最早失败的环节，并标出后续未执行的环节，不能把后续全部写成“不命中”。
+Leave observed fields as null for steps that did not run. Do not copy `expected` values into them as observations. An empty string is a concrete read result and must be distinguished from a read that did not occur. If execution fails, retain the earliest point of failure and mark the downstream steps that did not run. Do not label all downstream steps as “不命中” (“no hit”).
 
-两层各自校验：本层 `pass` 要求本层阻塞为空，`blocked` 或 `fail` 必须保留本层原因。运行组装已验证通过、模型调用仍等待授权时，记录 `runtimeStatus=pass`、`runtimeBlockers=[]`、`modelStatus=blocked`和对应 `modelBlockers`，不删除真实模型阻塞，也不因此把运行结果改为失败。原有未分层 `blockers` 要按原因拆分；没有执行的模型结果仍保持空值。
+Validate each of the two layers independently. A layer marked `pass` must have no blockers of its own. A layer marked `blocked` or `fail` must retain its own reason. If runtime assembly has been verified and passed while the model call still awaits authorization, record `runtimeStatus=pass`, `runtimeBlockers=[]`, `modelStatus=blocked`, and the corresponding `modelBlockers`. Retain the actual model blocker and keep the verified runtime result as a pass. Split any existing undifferentiated `blockers` by cause. A model result for a call that did not run remains null.
 
-对项目支持的重生成、swipe、编辑、回退，分别保存前后选中候选、补丁应用次数、持久状态、UI读取和下一轮请求。声明由谁恢复/重算；不支持某操作就记录限制，不许推定扩展自动回滚。纯文字回合只需输入、请求、输出、消息保存及下一轮证据。
+For each supported operation, including regeneration, swiping, editing, and rollback, save the selected candidate before and after, the number of times the patch was applied, the persisted state, what the UI read, and the next-turn request. State which component restores or recalculates the state. If an operation is unsupported, record the limitation and do not assume that the extension rolls back automatically. For a plain-text turn, only the input, request, output, message save, and next-turn evidence are required.
 
-## 静态检查与真实结果分开
+## Keep Static Checks Separate from Live Results
 
-只有完整 TavernWeave 源码检出才包含下面的仓库级测试；在仓库根目录运行：
+The repository-level test below is available only in a complete TavernWeave source checkout. Run it from the repository root.
 
 ```sh
 node --test tests/worldbook-runtime-contracts.test.mjs
 ```
 
-该测试只核验新写的目标映射、条件/冲突、去重预算、只读投影及记录边界；内部示意函数不实现或模拟 SillyTavern/EJS/MVU，不导入外部整卡。记录结构合格仅代表字段自洽，**不是 runtime pass**，也不能验证证据引用内容是否真实；它不采集日志、不连接酒馆、不触发模型。
+This test checks only the target mapping, conditions and conflicts, deduplication and budgeting, read-only projection, and record boundaries. Its internal illustrative functions neither implement nor simulate SillyTavern, EJS, or MVU, and it does not import external full cards. Structural consistency **does not count as a runtime pass** and cannot verify that cited evidence is genuine; it does not collect logs, connect to SillyTavern, or trigger model calls.
 
-真实验收仍需人工/驱动核对证据：入口→条件→目标→输出→最终请求；状态写入→下一轮消费。UI亮灯、模板未报错、Node测试通过和模型回答貌似合理均不能替代。模型行为如需比较，使用获准的相同模型/参数单独记录，不从请求组装结果推出行为保证。
+Live acceptance still requires the author or project driver to inspect the evidence from entry point → condition → target → output → final request, and from state write → use by the next turn. A lit UI indicator, lack of template errors, passing Node tests, and a plausible model response cannot substitute for those checks. If model behavior needs to be compared, record it separately using the same authorized model and parameters. Request assembly results do not establish guarantees about model behavior.

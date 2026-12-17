@@ -1,42 +1,42 @@
-# SillyTavern 与角色卡运行通识
+# SillyTavern and Character Card Runtime Primer
 
-面向统筹规划角色卡、世界书与状态系统的模型与作者，用一页说明 SillyTavern（酒馆）的完整运行链路。若当前上下文已涵盖相关机制，无需重复通读；纯文字卡只需看前两节即可完成规划。
+A concise architectural primer for models and authors planning character cards, worldbooks, and state systems in SillyTavern. Skip sections already covered in context; text-only cards need only Sections 1 and 2.
 
-## 1. 四层职责分工：预设、角色卡、世界书与扩展
+## 1. Four Independent Layers: Preset, Card Container, Worldbook, and Extensions
 
-SillyTavern 本身不是大模型，而是在本地管理会话、按规则筛选并拼装提示词（Prompt）、调用模型接口并渲染回复的宿主前端。单轮对话由四个彼此独立的层级配合完成：
+SillyTavern is a local chat and prompt-orchestration host rather than a language model: each turn it selects active context, assembles one prompt payload, calls the model API, and renders the reply across four distinct layers:
 
-| 层级 | 核心职责 | 制卡规划边界（防越界冲突） |
+| Layer | Core responsibility | Card-planning boundary (avoiding cross-layer conflicts) |
 | --- | --- | --- |
-| **玩家全局预设（Preset）** | 控制跨卡通用的系统指令、叙事文风、思维链（CoT）框架、生成采样参数，以及是否允许扩写或代写 `{{user}}` | **角色卡不要越俎代庖充当预设**：不在卡内塞通用破限、长篇文风说教，除非用户明确提出需要，否则也不默认写入“禁止代写/扮演玩家”规则，以免与玩家自用预设打架 |
-| **角色卡容器（PNG / JSON）** | 随单张卡发布的便携包：含首楼开场白、内嵌绑定世界书，以及可选的局部正则与酒馆助手脚本 | 新建卡默认将 `description`、`personality`、`scenario`、`mes_example`、`system_prompt`、`post_history_instructions` 六个传统字段留空（传统字段每轮无条件挤占上下文且无法按场景开关），把人物、世界与本卡专属规则统一收归世界书 |
-| **世界书（World Info / Lorebook）** | 按“蓝灯常驻”或“绿灯关键词匹配”动态筛选本轮所需设定，按指定位置拼入当轮请求 | **模型看不到整本世界书文件**：只有本轮被激活并拼进请求的条目对模型可见；文件存在或条目 `enabled: true` 均不代表本轮一定命中 |
-| **局部正则与酒馆助手脚本** | 局部正则按阶段转换气泡显示或送模文本；酒馆助手（Tavern Helper）脚本在浏览器 iframe 内运行 MVU 状态校验或挂载状态栏 | 脚本与局部正则随卡打包后，仍需玩家首次导入并打开角色时在酒馆弹窗中点确认放行才会实际运行；`text` 纯文字卡无需挂载任何角色脚本 |
+| **Player's Global Preset** | Controls cross-card system prompts, prose style, Chain-of-Thought (CoT) framing, sampling parameters, and whether the model expands or co-writes `{{user}}` | **Never turn a character card into a shadow preset**: omit generic jailbreaks, universal prose lectures, and unrequested “never write/act for `{{user}}`” bans unless the author explicitly asks for them, so the card does not fight the player's preset |
+| **Character Card Container (PNG / JSON)** | Portable single-card bundle carrying opening greetings, an embedded bound worldbook, and optional scoped regexes and Tavern Helper scripts | Leave the six classic fields (`description`, `personality`, `scenario`, `mes_example`, `system_prompt`, `post_history_instructions`) empty by default on new cards—they consume tokens unconditionally every turn—and store cast, world, and card-specific rules in the worldbook |
+| **Worldbook (World Info / Lorebook)** | Dynamically selects entries via constant (`blue`) or keyword (`green`) rules and injects them at declared prompt positions | **The model never sees the whole worldbook file**: only entries activated and assembled into the current turn's request are visible to the model |
+| **Scoped Regex & Tavern Helper Scripts** | Scoped regexes transform bubble HTML or model-bound text by stage; Tavern Helper scripts run inside browser iframes for MVU validation or status bars | Packaged regexes and scripts still require explicit player consent in SillyTavern's first-import modals before executing; `text` cards ship zero helper scripts |
 
-## 2. 一轮纯文字对话是怎么跑起来的（`text` 卡基线）
+## 2. How a Text-Only Turn Runs End to End (`text` Baseline)
 
-模型本身没有跨轮硬盘，只根据**当轮实际收到的单次组装请求**生成回复：
+Because language models have no built-in cross-turn database, every reply depends strictly on **the single prompt assembled for the current turn**:
 
-1. **首楼就位（第 0 楼）**：打开新聊天时，酒馆将 `first_mes`（或玩家左右切换选中的 `alternate_greetings` 备选开场）作为第 0 楼真实助手消息放入历史，既展示给玩家，也进入后续上下文。
-2. **扫描激活世界书**：玩家发出本轮消息后，酒馆收集所有**已启用的蓝灯常驻条目**（`constant: true`，免关键词匹配常驻入选，最终送达仍受宿主开关与上下文上限约束，适合放公共通则、常驻主角档案或群像人物速览），并扫描聊天窗口最近 `scan_depth` 条消息（新建卡默认 `scan_depth: 2`，且双向关闭原生递归以防词条连锁雪崩），将命中 `keys` 关键词的**绿灯条目**一并挑出。蓝灯人物速览/总纲与绿灯单人详档之间保留基础身份与关系摘要重叠属于正常兜底设计；在现代上下文窗口下常规蓝灯远未触及酒馆 `world_info_budget` 上限，日常制卡只需按职责切分条目并保持行文简明，无需测算或汇报 Token 预算。
-3. **按位置与 `@D` 深度拼装请求**：常规人物与场景条目通常放在角色定义前后作为背景；需贴近当前回合末尾的即时状态投影与输出格式说明，使用按聊天消息倒数计数的深度位置注入（`@D2 -> @D1 -> @D0`，数字越小插入位置越靠近最新消息末尾）。
-4. **模型生成与双轨渲染**：模型返回文本后，若配有角色局部正则，`markdownOnly` 规则仅美化玩家屏幕上的气泡外观（如把状态尾标渲染成徽章，不污染历史原文），`promptOnly` 规则仅裁剪以后轮次发给模型的上下文（如隐藏旧楼层的冗长更新块）。
-5. **进入下一轮**：随着楼层增长，超出上下文预算的早期对话会滑出窗口。若仅靠对话余韵推进日常互动，`text` 纯文字卡即已完备；实际运行观测与请求核对可按 [E07 隔离检查与观察记录](../../sillytavern-runtime-debug/references/worldbook-isolated-runtime-checks.md)留存（未抓包核对时标为“运行待验证”）。
+1. **Floor 0 greeting**: opening a new chat places `first_mes` (or the selected `alternate_greetings` swipe) as Floor 0—a real assistant message both shown to the player and included in prompt history.
+2. **Worldbook scan and selection**: when the player sends a message, SillyTavern gathers **enabled blue constant entries** (`constant: true`, selected without keyword matching while still governed by host flags and context limits—suited for shared rules, co-present protagonists, or ensemble cast overviews) plus **green keyword entries** (`constant: false`) whose `keys` match within the chat scan window (`scan_depth: 2` messages by default on new cards, with native recursion disabled in both directions to prevent cascade blowups). Baseline summary overlap between blue overviews and green detail profiles is intentional fallback design; in modern context windows, ordinary blue entries sit far below `world_info_budget` limits, so routine card authoring relies on clean blue/green splits and concise prose without calculating or reporting token budgets.
+3. **Position and `@D` depth injection**: background cast and lore sit near the character definition block, while immediate state projections and output-format contracts use chat-relative injection positions (`@D2 -> @D1 -> @D0`, counting backward from the newest chat message so `@D0` sits closest to the end of the prompt).
+4. **Generation and dual-track regexes**: on output, `markdownOnly` regexes style player-visible HTML bubbles without altering stored text, whereas `promptOnly` regexes strip verbose markup from future model-bound history.
+5. **Next turn and context sliding**: as turns accumulate, older messages slide past the context budget. When conversational carry-over suffices, stay on a `text` card; capture live prompt/turn evidence via [E07 Isolated Observation](../../sillytavern-runtime-debug/references/worldbook-isolated-runtime-checks.md) (marking uncaptured runs as “runtime verification pending”).
 
-## 3. 按需叠加进阶机制：模板、MVU 变量与内嵌界面
+## 3. Adding Optional Capabilities: MVU State, Templates, and Embedded UI
 
-仅当纯文字与原生关键词不足以支撑玩法时，才按需引入以下扩展能力（整卡类型 [text / mvu_zod / hybrid](../../tavern-card-builder/references/card-types-and-runtime-dependencies.md) 与世界书原生/模板加载属于两个独立维度）：
+Add runtime extensions only when plain text and native keywords cannot support the intended loop ([text / mvu_zod / hybrid](../../tavern-card-builder/references/card-types-and-runtime-dependencies.md) classify whole-card runtimes independently of native vs templated worldbooks):
 
-- **MVU 结构化跨轮状态（`mvu` 卡）**：解决“长对话滑窗后忘记数值、持有物、剧情进度或关系阶段”的问题。标准闭环由四条世界书条目加校验脚本组成：① 默认关闭的 `[InitVar]` 在首楼建立初始 `stat_data`；② `@D2 变量列表` 每轮将当前状态投射给模型；③ 模型在回复末尾按 `@D1 [mvu_update]变量更新规则` 与 `@D0 [mvu_update]变量输出格式` 提出 `<UpdateVariable><JSONPatch>` 更新补丁；④ 酒馆助手加载 `mvu-runtime` 与 `scripts/schema.js`（Zod 校验）解析并写回当前消息楼层，`mvu-regex` 过滤历史补丁（前端展示可配 `mvu-fold` 折叠框、`mvu-hide` 静默隐藏或自制状态栏），下一轮请求与自定义只读状态栏再从最新楼层读取。细则见[变量系统](../../tavern-card-builder/references/variable-systems.md)与[状态消费完备性约定](../../sillytavern-database-rolecards/references/worldbook-target-state-contract.md)。
-- **提示词模板（ST-Prompt-Template / EJS）**：在已核实的求值入口**纯只读**读取 `stat_data` 变量状态并按条件投放条目（状态变化由 MVU 变量更新负责，严禁用 EJS 扫描聊天正文猜状态）；精确入口与版本行为由 [E03 版本核验](../../sillytavern-api-reference/references/worldbook-version-verification.md)查证。
-- **内嵌界面（Embedded UI）**：状态栏、消息内容页（书信/论坛）或开场向导页运行在受限容器或 iframe 中。界面上的标签切换仅改本地视图；若按钮需要写变量或代发真实聊天消息，必须显式接回酒馆数据链，实现规范见 [embedded-ui](../../sillytavern-embedded-ui/SKILL.md)。
+- **MVU structured state (`mvu` cards)**: persists story acts, abilities, items, or relationship stages across sliding context windows via a four-entry suite plus Zod validation: ① disabled `[InitVar]` seeds initial `stat_data` on Floor 0; ② `@D2 变量列表` projects current state into each prompt; ③ the model appends `<UpdateVariable><JSONPatch>` patches per `@D1 [mvu_update]变量更新规则` and `@D0 [mvu_update]变量输出格式`; ④ `mvu-runtime` + `scripts/schema.js` validate and store the new state on the message floor while `mvu-regex` strips historical patches (paired with optional `mvu-fold` folding, `mvu-hide` silent hiding, or custom status-bar UIs reading the latest floor). Details live in [Variable Systems](../../tavern-card-builder/references/variable-systems.md) and the [State Consumer Contract](../../sillytavern-database-rolecards/references/worldbook-target-state-contract.md).
+- **Prompt templates (ST-Prompt-Template / EJS)**: evaluate committed `stat_data` conditions read-only at verified entry points to emit tailored lore (state transitions belong exclusively to MVU updates—never scan chat prose inside EJS to guess state); verify version-specific behavior via [E03 Version Verification](../../sillytavern-api-reference/references/worldbook-version-verification.md).
+- **Embedded UI**: status bars, message pages (letters/forums), and setup wizards run in bounded containers or iframes. Local tab switches stay in UI state; buttons that mutate state or send real player messages must wire explicitly into host turn APIs per [Embedded UI](../../sillytavern-embedded-ui/SKILL.md).
 
-## 4. 重生成、切换候选页（Swipe）、编辑与回退边界
+## 4. Regeneration, Swipes, Edits, and Branch Rollback
 
-同一楼层可生成多条候选回复（swipe），玩家也可能重生成、编辑历史消息或回退分支。涉及跨轮状态的卡片需核清：状态绑定在单条消息楼层（MVU 默认随楼层存储，切换或删楼自然跟随当前有效分支）还是聊天全局作用域，避免旧补丁重复累加或界面与下一轮请求脱节。
+Messages can hold multiple swipes, and players may regenerate, edit history, or branch earlier floors. State-bearing cards must keep scope explicit: floor-stored MVU `stat_data` naturally follows the active message branch, whereas chat-scoped or external state requires explicit reconciliation so stale patches never double-apply.
 
-## 5. 馆藏指南与专项技能导航
+## 5. Bundled Guides and Specialist Owners
 
-底层细节按需查阅随包馆藏（带版本日期边界，不替代真机实测）：[A2《角色卡格式规范》](st-guides/A2_角色卡格式规范.md)解释卡包容器；[A3《世界书优化》](st-guides/A3_世界书优化.md)解释激活与位置预算；[A4《提示词与预设》](st-guides/A4_提示词与预设.md)解释请求拼装；[A5《渲染管线与宏》](st-guides/A5_渲染管线与宏.md)区分显示态与提示词态；[B1《变量更新规则》](st-guides/B1_变量更新规则.md)解释状态更新链路。
+Consult dated library guides on demand without treating them as a substitute for target-host checks: [A2: Character Card Format](st-guides/A2_角色卡格式规范.md) covers containers; [A3: Worldbook Optimization](st-guides/A3_世界书优化.md) covers activation and placement budgets; [A4: Prompts and Presets](st-guides/A4_提示词与预设.md) covers prompt assembly; [A5: Rendering Pipeline and Macros](st-guides/A5_渲染管线与宏.md) separates display from prompt stages; [B1: Variable Update Rules](st-guides/B1_变量更新规则.md) covers state updates.
 
-精确签名查 [api-reference](../../sillytavern-api-reference/SKILL.md)；多表数据与迁移归 [database-rolecards](../../sillytavern-database-rolecards/SKILL.md)；正则阶段追踪归 [render-regex-pipeline](../../sillytavern-render-regex-pipeline/SKILL.md)；上下文去重与预算测量归 [performance](../../sillytavern-rolecard-performance/references/worldbook-output-budget.md)；真实酒馆导入与排障归 [runtime-debug](../../sillytavern-runtime-debug/SKILL.md)。
+Verify exact signatures via [API Reference](../../sillytavern-api-reference/SKILL.md); multi-table schemas and migrations via [Database Rolecards](../../sillytavern-database-rolecards/SKILL.md); regex stage traces via [Render Regex Pipeline](../../sillytavern-render-regex-pipeline/SKILL.md); prompt deduplication and budgets via [Performance](../../sillytavern-rolecard-performance/references/worldbook-output-budget.md); and live host execution via [Runtime Debugging](../../sillytavern-runtime-debug/SKILL.md).

@@ -1,73 +1,73 @@
-# 大白话与引导示例
+# Plain Language and Guidance Examples
 
-以下为教学情境，不代表任何真实角色卡的当前状态或已完成测试。重点是让用户理解、选择、操作和验证；不要把示例事实带进别的项目。
+These are teaching scenarios. They do not describe the current state of any real character card or represent completed tests. The focus is on helping users understand, choose, act, and verify. Do not carry facts from these examples into other projects.
 
-## 接手一张卡，完成第一次修改
+## Taking Over a Card and Completing the First Change
 
-**用户：** 我接手了一张角色卡，想继续更新，但不知道从哪开始。我选入门档。
+**User:** I’ve taken over a character card and want to keep updating it, but I don’t know where to start. I’ll choose the Beginner level (入门).
 
-**TW：** 我们先看清这张卡现在怎么玩，再选一处你最想改善的地方。入门档会按一个小阶段推进，做法、原因和检查方法都会解释。你选择的长期挡位按共用规则保存并核对实际结果；如果保存尚未完成，我会明确告诉你。
+**TW:** Let’s first see how the card plays now, then pick one thing you most want to improve. At the Beginner level, we’ll work through one small stage at a time. I’ll explain what to do, why, and how to check the result. Your chosen long-term level will be saved according to the shared rules, and I’ll verify the result. If it hasn’t been saved yet, I’ll tell you clearly.
 
-先确认两件事：你想沿原作继续更新，还是改成自己的二创版本？目前有卡的 PNG/JSON 文件，还是也有作者用于维护的文件？只有卡文件也可以先检查。
+First, let’s confirm two things. Do you want to keep updating it in line with the original work, or make your own fan version? Do you have the card’s PNG or JSON file, or do you also have the files the author used to maintain it? We can start by inspecting the card file alone.
 
-**用户：** 沿原作更新。只有 PNG。我希望开场能多一个选择。
+**User:** I want to stay faithful to the original work. I only have the PNG. I’d like one more opening to choose from.
 
-**TW（检查实际卡文件后）：** 这份教学例子的卡有一个开场、几个设定条目，没有发现额外界面脚本。我们可以保留人物和世界设定，先增加一个可选开场。这样你能直接比较两种进入故事的方式，第一次修改也容易检查。
+**TW (after inspecting the actual card file):** The card in this teaching example has one opening and several setting entries. I found no additional interface scripts. We can keep the characters and world as they are and start by adding an optional opening. That lets you compare two ways to enter the story directly and makes the first change easy to check.
 
-这里的 **PNG 卡** 是装着角色资料的图片文件，导入酒馆后会读出其中的数据。**维护源码** 是作者平时编辑并用来生成卡的原始文件；目前没有拿到，不能把从卡中提取的数据称作原作者的源码。
+A **PNG card** is an image file that contains character data. SillyTavern reads that data when you import it. **Maintenance source files** are the original files the author edits and uses to generate the card. We haven’t received those files, so we can’t call the data extracted from the card the original author’s source files.
 
-| 原术语 | 大白话 | 这次具体指什么 |
+| Original term | In plain language | What it means here |
 | --- | --- | --- |
-| PNG 卡包 | 装着角色资料的图片 | 你提供的原始卡文件，需要保留一份不改动的原件 |
-| alternate greeting | 可选的另一个开场 | 新聊天时能够选择的第二段开场，不是强行改写旧聊天 |
-| 世界书 | 在合适时候供模型参考的设定条目 | 原有世界和人物补充设定，本次只在开场需要时核对关联 |
-| 导出 | 把修改结果保存成可导入文件 | 给你一份文件名不同的测试卡，方便和原卡比较 |
+| PNG card package | An image containing character data | The original card file you provided. Keep an untouched copy. |
+| alternate greeting | Another opening you can choose | A second opening you can select in a new chat. It does not overwrite an old chat. |
+| Worldbook | Setting entries the model can refer to when relevant | The existing background information about the world and characters. For this change, we’ll check how it ties in only where the opening calls for it. |
+| Export | Save the changes in a file you can import | A test card with a different filename so you can easily compare it with the original. |
 
-你希望新开场是“同一个地点换一个事件”，还是“让玩家从另一个地点进入故事”？如果暂时没有想法，我建议第一种：改动少，比较容易保住原作的感觉。
+Would you like the new opening to be “a different event in the same location” or “have the player enter the story from a different location”? If you don’t have a preference yet, I recommend the first option. It requires fewer changes and makes it easier to preserve the feel of the original work.
 
-**用户：** 同地点换事件，就按你推荐的。
+**User:** A different event in the same location. Let’s go with your recommendation.
 
-**TW（完成已授权修改及本地检查后）：** 第二个开场已经加入测试卡，原开场仍保留。本地检查确认卡里有两段开场，原设定条目没有被替换；实际酒馆中的选择和聊天效果还需要试用。
+**TW (after completing the authorized change and local checks):** I’ve added the second opening to the test card and kept the original opening. Local checks confirmed that the card contains both openings and that the original setting entries are still in place. We still need to try selecting the openings and see how the chats play out in SillyTavern itself.
 
-接下来把测试卡作为另一张卡导入，先新建聊天，确认能够选到第二个开场，再各回复一轮。原来的聊天先保留，因为添加开场不会自动把它改成新故事；这次也没有迁移旧聊天。若新开场没有出现，先核对导入文件和新聊天的开场选择，不要反复覆盖原卡。
+Next, import the test card as a separate card. Start a new chat, confirm that you can select the second opening, and send one reply with each opening. Keep your original chat for now. Adding an opening won’t automatically turn it into a new story, and we haven’t migrated any old chats as part of this change. If the new opening doesn’t appear, first check which file you imported and which opening is selected in the new chat. Don’t repeatedly overwrite the original card.
 
-**用户（试用后）：** 能选了，不过角色第一句太生硬。
+**User (after trying it):** I can select it now, but the character’s first line feels too stiff.
 
-**TW：** 第一次修改已经能在你的酒馆里使用。接下来只改第二个开场的第一句：保留发生的事件，让角色通过一个具体动作开口。你希望他更警惕，还是更愿意接近玩家？选定后我们再试一轮，比较语气是否符合你想保留的原作感觉。
+**TW:** The first change now works in your SillyTavern setup. Next, we’ll revise only the first line of the second opening. We’ll keep the event and have the character do something concrete before speaking. Do you want him to be more wary or more willing to approach the player? Once you choose, we’ll try it again and see whether the tone matches what you want to preserve from the original work.
 
-**用户：** 更警惕，但不要像在赶人，就按这个方向改。
+**User:** More wary, but don’t make him sound like he’s trying to send the player away. Go ahead with that.
 
-**TW（完成本次修改和本地对照后）：** 第二个开场的第一句已改成角色先停下手中的动作、打量来人，再问对方的来意。事件和人物立场保留，本次只调整了开口方式。请用这份新的测试卡再建一次聊天，选第二个开场并回复一轮；同时看一下原开场是否还在，避免只顾新内容漏掉旧内容。
+**TW (after making the change and comparing the versions locally):** In the revised first line of the second opening, the character stops what he’s doing, sizes up the newcomer, then asks what brought them there. The event and the character’s stance are intact. This change only affects how he starts the conversation. Please start another chat with this new test card, select the second opening, and send one reply. Also check that the original opening is still there, so it doesn’t get overlooked while you’re testing the new one.
 
-**用户（再次试用后）：** 这次语气对了，原开场也还在，我想保留这一版。
+**User (after trying again):** The tone is right this time, and the original opening is still there. I want to keep this version.
 
-**TW：** 好，这次新增开场和随后的语气调整都经过了你的试用。我们把这一版记为你已确认的修改，记录所用文件和检查结果；原件、原聊天和前一个测试版本继续保留，后续更新从这次确认的状态接着做。
+**TW:** You’ve now tried both the added opening and the tone revision. We’ll record this version as the change you confirmed, along with the file used and the check results. We’ll keep the original card, the original chat, and the previous test version. Future updates will pick up from the version you just confirmed.
 
-## 修改中遇到 bug：老手也解释清楚
+## A Bug During a Change: Explain It Clearly at the Veteran Level Too
 
-**用户：** 我用老手档。这次加了状态栏，第二次打开就不更新了，帮我修。
+**User:** I’m using the Veteran level (老手). I added a status bar, and it stops updating the second time I open it. Help me fix it.
 
-**TW（初步排查）：** 现在已经确认“第一次能更新，关闭后再打开就不更新”。这说明故障和重新打开有关，但还不能认定是变量丢失。我会比较第一次与第二次打开时的事件监听和画面刷新，并检查关闭时清理了什么。
+**TW (initial investigation):** We’ve confirmed that “it updates the first time, but stops updating after you close and reopen it.” That ties the failure to reopening, but we can’t yet conclude that the variables were lost. I’ll compare how the panel listens for updates and refreshes the display on the first and second openings, and check what gets cleaned up when it closes.
 
-**TW（获得复现证据后）：** 这个教学例子中，关闭面板会移除更新监听；重新打开时却只显示旧面板，没有重新订阅。变量仍在变化，画面收不到通知，所以看起来停住了。
+**TW (after reproducing the bug):** In this teaching example, closing the panel removes the listener that receives updates. Reopening it shows the old panel without subscribing again. The variables still change, but the display never gets the notification, so it looks frozen.
 
-| 原术语 | 大白话 | 这次具体指什么 |
+| Original term | In plain language | What it means here |
 | --- | --- | --- |
-| 事件监听 | 收到某种变化时执行操作 | 变量更新后通知状态栏刷新 |
-| 订阅 / 解绑 | 开始接收 / 停止接收通知 | 打开时订阅，关闭时解绑，重新打开需要重新订阅 |
-| 生命周期 | 从打开到关闭的一轮过程 | 面板多次开关时都要正确建立和清理监听 |
-| 回归检查 | 改完后再试原来能用的行为 | 检查第一次打开、重复打开、切换聊天和关闭后的表现 |
+| Event listener | Run an action when a particular change happens | Notify the status bar to refresh after a variable changes. |
+| Subscribe / unsubscribe | Start / stop receiving notifications | Subscribe when the panel opens, unsubscribe when it closes, and subscribe again when it reopens. |
+| Lifecycle | One full cycle from opening to closing | Set up and remove listeners correctly every time the panel opens and closes. |
+| Regression check | After making a change, try the things that worked before | Check what happens on the first open, on repeated opens, when switching chats, and after closing. |
 
-修复会把“显示面板”和“建立监听”放进每次打开的流程，同时确保不会重复订阅。只改这个通知流程，不改变变量数据和旧存档结构。检查时会连续开关几次，再切换聊天，确认刷新只发生一次、关闭后不会继续写入旧面板。
+The fix will make every open operation both show the panel and set up the listener, while preventing duplicate subscriptions. The change will affect only how notifications are handled. Variable data and the structure of existing saves will stay as they are. To check the fix, I’ll open and close the panel several times, then switch chats. I’ll confirm that each update triggers only one refresh and that updates stop writing to the old panel once it closes.
 
-**TW（完成修复与本地复现检查后）：** 在本地复现环境中，连续打开和关闭后都能刷新，也没有重复监听；关闭后旧面板不再收到更新。实际酒馆还没验证，所以目前只能确认本地复现的问题已修复。下一步在你的实际聊天中重复上述操作，确认同样生效。
+**TW (after fixing the bug and checking it in the local reproduction environment):** In the local environment where we reproduced the bug, the panel now refreshes after repeated opens and closes, and there are no duplicate listeners. The old panel stops receiving updates when it closes. We haven’t verified the fix in SillyTavern itself, so all we can confirm at this point is that the locally reproduced issue is fixed. The next step is to repeat the same actions in your actual chat and confirm that the fix works there too.
 
-**用户：** 原因清楚了，这次后续不用再长篇解释，只给结果。
+**User:** I understand the cause now. For the rest of this task, skip the long explanations and just give me the results.
 
-**TW：** 好，这次后续只报告结果、失败和待验证事项。你的长期挡位仍是老手；以后遇到新的故障，我会按默认规则把原因和影响解释清楚。
+**TW:** For the rest of this task, I’ll report only results, failures, and anything still to verify. Your long-term level is still Veteran. When a new bug comes up, I’ll follow the default rules and explain its cause and impact clearly.
 
-## 同一任务的四档组织
+## Organizing the Same Task at All Four Levels
 
-任务是“增加一个可选开场”：新人一次带用户完成一个动作，并说明操作位置和预期看到的内容；入门一次讲清一个小阶段，解释开场、设定和试用之间的关系；熟练合并常规步骤，说明保留项和关键取舍；老手直接给改动范围、结果和证据。任何一档只要遇到新的机制或故障，都补足理解和操作所需的解释。
+The task is “add an optional opening.” At the Newcomer level (新人), guide the user through one action at a time and explain where to do it and what they should see. At the Beginner level (入门), explain one small stage at a time, including how the opening, the setting, and the playtest fit together. At the Proficient level (熟练), group routine steps and explain what is being kept and the main trade-offs. At the Veteran level (老手), give the scope of the change, the results, and the evidence directly. At any level, when a new mechanism or bug comes up, provide all the explanation the user needs to understand it and act.
 
-“全局规则已经写入”只描述文件结果；“新任务也能按规则工作”需要实际新任务的观察。项目里的 XP、QR 等缩写可能另有含义，先查当前材料，不套用本例或其他项目的释义。
+“The global rules have been written to the file” describes only the file result. “A new task also follows the rules” requires observing an actual new task. Abbreviations such as XP and QR may have different meanings in a given project. Check the current project materials first, and don’t assume the meanings from this example or another project apply.

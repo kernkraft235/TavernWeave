@@ -1,6 +1,6 @@
-# TavernWeave 插件执行合同
+# TavernWeave Plugin Execution Contract
 
-本合同在 TavernWeave 作为插件被调用，或任务运行于 dots 云端、连接的本机时生效。它只决定怎样识别宿主、选用工具、续接长任务和报告证据；具体工作仍由当前 Skill、用户授权、项目规则及原有验收门决定。普通本地独立 Skill 使用不必额外进入云端流程。
+This contract applies when TavernWeave is invoked as a plugin or when a task runs on a dots cloud computer or a connected local computer. It governs only how to identify the host, choose tools, resume long-running tasks, and report evidence. The work itself remains governed by the current Skill, the user's authorization, project rules, and existing acceptance gates. Ordinary standalone use of a local Skill does not require the cloud workflow.
 
 <!-- tw-plugin-runtime-core:begin -->
 ## Plugin runtime
@@ -8,28 +8,28 @@
 When this Skill runs through a plugin, cloud host, or remote machine, read [the plugin execution contract](plugin-runtime.md) at entry and apply its host, tool, and persistence checks before host-specific commands. Keep this Skill's scope, authorization, and acceptance gates.
 <!-- tw-plugin-runtime-core:end -->
 
-## 先认清任务实际运行位置
+## First Identify Where the Task Is Actually Running
 
-1. 在任务入口确认当前是 dots 云端电脑、Codex 云端环境、已连接的用户电脑，还是其他本地宿主；再确认眼前实际提供的终端、Node/Python、Git、浏览器、应用连接和可写工作区。云端电脑有自己的文件与浏览器，本机连接是另一条访问路径；仅在本机可见的 Skill 需要实际连接并被当前任务加载。只按当前可见能力行动，不凭插件已安装推断某个工具、账号或目录可用。
-2. `E:\...`、PowerShell、客户端全局 `AGENTS.md`/`CLAUDE.md`、本地安装和真实 SillyTavern，都是原文所述本机条件下的步骤。云端不能照搬本机绝对路径；项目文件和随包脚本只有在当前工作区实际存在且工具可运行时才可读写或执行。可用云端终端时使用该环境支持的命令，勿把命令示例当作宿主能力证明。
-3. 没有终端或可写工作区时，仍可依据用户已提供的材料做文本分析、设计、审查与交接。将未运行的脚本、构建、浏览器动作和文件写入明确标为未验证；不声称已完成持久化。应用连接、登录态、权限与浏览器可达性逐项核对，不能由另一台电脑上的登录推断。
+1. At the start of the task, determine whether it is running on a dots cloud computer, in a Codex cloud environment, on a connected user computer, or on another local host. Then verify what is actually available to the task: a terminal, Node/Python, Git, a browser, app connections, and a writable workspace. A cloud computer has its own files and browser. A connection to the local computer is a separate access path. If a Skill is visible only on the local computer, that computer must actually be connected and the Skill must be loaded into the current task. Act only on capabilities you can currently see. Do not assume that installing the plugin makes a particular tool, account, or directory available.
+2. Steps involving `E:\...`, PowerShell, client-wide `AGENTS.md`/`CLAUDE.md`, local installation, and a real SillyTavern instance apply under the local conditions described in the original instructions. Do not reuse local absolute paths in the cloud. Read or write project files, or run bundled scripts, only when they are actually present in the current workspace and the necessary tools can run there. If a cloud terminal is available, use commands supported by that environment. Command examples do not prove what the host can do.
+3. If there is no terminal or writable workspace, you can still use the materials the user has already supplied for text analysis, design, review, and handoff. Explicitly mark scripts, builds, browser actions, and file writes that were not performed as unverified. Do not claim that anything was saved persistently. Check app connections, sign-in status, permissions, and browser reachability individually. A sign-in on another computer does not establish any of them.
 
-如遇 TW 版本不一致或同名 Skill 并存，在当前副本运行 `node "<skill-root>/scripts/check-client.mjs"`。这里的 `<skill-root>` 指 consult-tavernweave-library。可重复传入 `--root <插件根或技能目录>` 和 `--instructions <指令文件>`，输出按输入顺序排列。只核对已定位的目录、已知文件与入口版本标记。无法确定的版本保留为空。宿主实际使用哪一份，要在新任务核对调用路径。
+For version drift or duplicate Skills, run `node "<skill-root>/scripts/check-client.mjs"` from the current consult-tavernweave-library copy. Repeat `--root <package-or-skills-directory>` and `--instructions <instruction-file>` for known locations. Results follow input order. The check inspects known files and version markers only. Unknown versions stay null. Verify actual Skill selection in a new task.
 
-## 使用现有权限与资料
+## Use Existing Permissions and Materials
 
-- 项目续接或拟写入时，先读当前项目已有的 `AGENTS.md`、`NEXT.md`、总设计、任务账本或等效唯一续接指针；只读实际存在且属于本次工作区的文件。已有状态源继续作为唯一权威，不为云端另造第二套进度文档。缺失时用本次对话中可核对的用户材料建立工作范围，并如实标记尚无持久续接文件。
-- TavernWeave 随包库快照是公开资料。刷新快照需要原维护流程指定的私有源、allowlist 和检查，不能在云端凭空重建或从不明网页拼出缺失内容。用户作品、私有源、凭证、聊天记录及工作区文件只在已授权范围处理；不得因云端执行而写进公开插件、示例或发布包。
-- 引导挡位与全局入口偏好持久化只适用于确有对应客户端配置、可预览目标且已获直接授权的本机适配流程。云端没有已核实的正式偏好存储能力时，仅按用户本任务的明确选择引导，说明没有保存；不推断、更改长期挡位，也不为了插件首次使用写全局规则。
-- 已授权的独立工作继续按原范围推进。写入、联网、外部应用、付费调用、部署、发布、安装和真实宿主操作仍各守原有权限与验收门；插件或云端执行不自行扩大权限。
+- When resuming project work or preparing to write to the project, first read the project's existing `AGENTS.md`, `NEXT.md`, overall design, task ledger, or equivalent single source for where to resume. Read only files that actually exist and belong to the current workspace. The existing source of project status remains the sole authority. Do not create a second set of progress documents for the cloud. If the continuation materials are missing, define the scope using user-provided materials that can be checked in the current conversation, and state that there is no persistent file for resuming the work yet.
+- The library snapshot bundled with TavernWeave contains public material. Refreshing it requires the private source, allowlist, and checks specified by the original maintenance workflow. Do not reconstruct the snapshot from scratch in the cloud or piece together missing content from webpages of unknown origin. Handle users' work, private sources, credentials, chat history, and workspace files only within the authorized scope. Running in the cloud does not permit putting any of them into a public plugin, example, or release package.
+- Saving the guidance level and global entry-point preferences applies only to a local client setup workflow where the corresponding client configuration exists, the target can be previewed, and the user has given direct authorization. If the cloud environment has no verified, supported way to store preferences, guide the user only according to their explicit choice for the current task and state that the choice was not saved. Do not infer or change the user's long-term guidance level, or write global rules just because this is the first use of the plugin.
+- Continue already authorized work that can proceed independently within its original scope. File writes, network access, external apps, paid calls, deployment, publication, installation, and operations on a real host each remain subject to their existing permissions and acceptance gates. Running through a plugin or in the cloud does not itself expand permissions.
 
-## 有界长任务与恢复
+## Bound Long-Running Tasks and Resume Them Safely
 
-1. 开始前从用户目标和现有续接材料定下可检查的范围、预算或批次，以及完成、故障、预算耗尽、权限边界和需用户决定时的停止条件。工作量大时按原 Skill 的样本、批次和质量检查继续；不要因为预计耗时就中断已经授权且可以独立推进的部分。
-2. 每个阶段在实际可持久的项目工作区更新真实产物、来源/输入版本、已运行的验证、未验证项和下一步；保留原项目的唯一续接指针。若当前只有对话可保存，就用消息交接并明确文件状态未持久化。文件存在不等于云端任务已加载，也不等于真实酒馆、设备或人工验收通过。
-3. 任务恢复后重读产物与续接证据，核对源版本、未完成批次和上次外部操作的实际结果，再决定重试，避免重复写入、发送、付款或部署。对于无法查证的外部结果，报告不确定性并停在相应执行门。
-4. dots 的云端持续运行、任务调度与关机后可用性由平台及当前连接条件提供；插件本身不安装常驻服务器、定时器或后台进程，也不新增收费服务。不要许诺账户套餐、执行时长或工具一定可用。只能按已观察到的平台能力报告继续运行状态。
+1. Before starting, use the user's goal and existing continuation materials to define a scope, budget, or batches that can be checked. Set stopping conditions for completion, failure, budget exhaustion, reaching a permission boundary, and decisions that require the user. For large tasks, follow the original Skill's sampling, batching, and quality checks. Do not interrupt already authorized work that can proceed independently just because it is expected to take time.
+2. At each stage, use the project workspace where changes can actually be saved to update the deliverables, source or input versions, checks performed, items still unverified, and the next step. Preserve the project's single existing reference for where to resume. If only the conversation can be saved, leave the handoff in a message and state explicitly that the file state was not saved persistently. A file's existence does not establish that the cloud task loaded it or that verification in a real SillyTavern instance, verification on a device, or human acceptance passed.
+3. After resuming, reread the deliverables and the evidence recorded for resuming the work. Verify source versions, unfinished batches, and the actual outcome of the last external operation before deciding whether to retry. This avoids duplicate writes, sends, payments, or deployments. If an external outcome cannot be verified, report the uncertainty and stop at the corresponding execution gate.
+4. Continued cloud execution in dots, task scheduling, and availability after shutdown depend on the platform and the current connection conditions. The plugin itself does not install a persistent server, timer, or background process, and does not add paid services. Do not make promises about account plans, execution time, or tool availability. Report whether execution is continuing only on the basis of platform capabilities you have actually observed.
 
-交付时分别报告：源码或文本产物、自动检查、云端/浏览器观察、真实 SillyTavern 或设备验证、人工接受、Git 与发布状态。一个层级的证据不能替代另一个；按原 Skill 给出下一道门。
+At delivery, report each of the following separately: source code or text deliverables, automated checks, cloud or browser observations, verification in a real SillyTavern instance or on a real device, human acceptance, Git status, and release status. Evidence at one level cannot substitute for evidence at another. State the next gate according to the original Skill.
 
-官方依据：[OpenAI 插件打包说明](https://developers.openai.com/plugins/build/plugins)；[dots 云端电脑与应用连接说明](https://learn.chatgpt.com/docs/dots/computers-and-apps)。这里的操作规则是 TavernWeave 对这些宿主边界的实现约定，实际能力以当前任务观察为准。
+Official references are the [OpenAI plugin packaging guide](https://developers.openai.com/plugins/build/plugins) and the [dots guide to cloud computers and app connections](https://learn.chatgpt.com/docs/dots/computers-and-apps). The operating rules here define how TavernWeave applies those host boundaries. Actual capabilities are determined by what is observed in the current task.

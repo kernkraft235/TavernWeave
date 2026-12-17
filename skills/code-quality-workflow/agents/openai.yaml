@@ -1,4 +1,4 @@
 interface:
   display_name: "Code Quality Workflow"
   short_description: "Review full projects and software or card architecture"
-  default_prompt: "Use $code-quality-workflow for 全量架构审查 of this project; preserve coverage gaps and complete evidence, and keep implementation behind its existing authorization gate."
+  default_prompt: "Use $code-quality-workflow to review the project architecture, preserve all findings and coverage gaps, and follow the existing authorization for changes."

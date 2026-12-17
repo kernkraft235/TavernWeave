@@ -1,24 +1,24 @@
-# 自治边界与证据门
+# Autonomy Boundaries and Evidence Gates
 
-`按蓝图开跑第一版` 只授权：在当前项目工作区内，按已确认 First Playable 修改源码/文档，运行安全的本地静态检查与自动化测试，并更新权威链。
+`按蓝图开跑第一版` authorizes only the following within the current project workspace: modifying source code and documentation in accordance with the confirmed First Playable, running safe local static checks and automated tests, and updating the chain of authoritative records.
 
-它不授权：
+It does not authorize:
 
-- 修改用户级或系统级 `AGENTS.md` / `CLAUDE.md`；
-- 安装、卸载、重装或改全局环境；
-- 读取/写入密钥、付费 API、真实外部 POST；
-- Git 提交、推送、合并、打标签、Release；
-- 部署、发布、向第三方发消息；
-- 删除或覆盖历史资料；
-- 把自动化结果标成驾驶员/真机验收。
+- Modifying user-level or system-level `AGENTS.md` / `CLAUDE.md`.
+- Installing, uninstalling, reinstalling, or changing the global environment.
+- Reading or writing secret keys, calling paid APIs, or sending actual external POST requests.
+- Making Git commits, pushing, merging, tagging, or creating Releases.
+- Deploying, publishing, or sending messages to third parties.
+- Deleting or overwriting historical materials.
+- Marking automated results as driver acceptance or acceptance on a real device.
 
-## 证据账本
+## Evidence Ledger
 
-四类证据分别报告：
+Report the four types of evidence separately:
 
-1. automated：测试、验证器、构建器；
-2. static-preview：文件、渲染、离线预览；
-3. real-host：真实客户端、设备、运行时；
-4. driver：用户明确验收。
+1. automated: tests, validators, and build tools.
+2. static-preview: files, renders, and offline previews.
+3. real-host: actual clients, devices, and runtimes.
+4. driver: explicit acceptance by the user.
 
-一个门通过不能替代另一门。自动化检查或脚本在校验权威记录时，严禁把状态写成 `driver-accepted`。
+Passing one gate cannot substitute for passing another. Automated checks or scripts verifying authoritative records must never write the status as `driver-accepted`.

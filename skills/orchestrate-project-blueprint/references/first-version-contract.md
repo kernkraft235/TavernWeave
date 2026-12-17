@@ -1,30 +1,30 @@
-# 第一版合同
+# First-Version Contract
 
-向用户说明时同时解释原术语与本次具体含义：Core Spine 是不能缺的核心内容，First Playable / First Usable 是第一份能亲手试用的成果，Growth Tracks 是后续更新方向，Parking Lot 是暂存想法。不要只交四个英文标题。
+When explaining these terms to the user, give both the original term and what it means for this project. Core Spine is what the project cannot do without. First Playable / First Usable is the first result the user can try firsthand. Growth Tracks are directions for future updates. Parking Lot is where ideas are set aside for later. Do not give the user just the four English headings.
 
 ## Core Spine
 
-项目没有它就不成立的权威源、核心对象、主循环、关键状态与最低宿主能力。每项必须能指向实现责任和验证证据。
+The authoritative sources, core entities, main loop, key states, and minimum host capabilities without which the project cannot work. Each item must identify who or what is responsible for implementing it and what evidence verifies it.
 
 ## First Playable / First Usable
 
-第一版必须形成完整闭环：用户从明确入口进入，完成一次核心动作，看见真实状态变化，能处理至少一个失败路径，并得到可重复验证的结果。
+The first version must deliver a complete loop. The user starts at a clear entry point, performs one core action, sees an actual state change, can handle at least one failure path, and gets a result that can be verified repeatedly.
 
-首次引导还要帮助用户在试用后提出一次修改，并在其授权范围内再次完成和试用；先解释在哪里操作、预期看到什么、失败时怎样恢复。缩小首版规模时保留用户最在意的体验，不用空壳替代目标。
+During initial guidance, also help the user propose one change after trying the first version, then complete the revised version and help them try it again within the scope they authorized. First explain where to perform the action, what they should expect to see, and how to recover if it fails. When reducing the scope of the first version, preserve the experience the user cares about most. Do not substitute an empty shell for the intended result.
 
-必须写：
+Document all of the following:
 
-- 入口与目标用户；
-- 主路径和最小数据/状态源；
-- 必交付文件或界面；
-- 明确不做的内容；
-- 自动化、静态、真实宿主和驾驶员验收各自负责什么；
-- 完成后停在哪里。
+- The entry point and intended users
+- The main path and the minimum sources of data and state
+- The files or interfaces that must be delivered
+- What is explicitly out of scope
+- What automated checks, static checks, verification in the actual host, and acceptance by the user driving the project are each responsible for
+- Where work stops once the first version is complete
 
 ## Growth Tracks
 
-首版验证后才进入的长期方向。每项写触发条件，不默认排进当前蓝图。
+Long-term directions to pursue only after the first version has been verified. State what triggers each item. Do not schedule these items in the current blueprint by default.
 
 ## Parking Lot
 
-有价值但本轮不解决的想法、争议、外部依赖与高风险实验。Parking Lot 不是暗中承诺。
+Ideas, disagreements, external dependencies, and high-risk experiments worth keeping on record that will not be resolved in this round. Putting something in the Parking Lot does not imply a commitment.

@@ -65,11 +65,13 @@
       "source": "STDB/A0_驾驭工程从零搭建检查单.md",
       "license": "TavernWeave-PolyForm-NC-1.0.0",
       "sourceHash": "f934b2884a316f0d1d697f3c9a01dcda5526ecff991926a110a4b5ab869c8973",
-      "targetHash": "cb34b4d742b364431cb6c8a4c9536a86058ea6967c0c20af59780784c1236b14",
-      "bytes": 9734,
+      "targetHash": "9ca36dc33daf403410c6bdb709ce1e6f6c52256a08c52ae4bbe4b3e0de246a70",
+      "bytes": 13161,
       "redactions": 0,
       "pathRedactions": 0,
-      "credentialRedactions": 0
+      "credentialRedactions": 0,
+      "language": "en",
+      "translatedFromHash": "cb34b4d742b364431cb6c8a4c9536a86058ea6967c0c20af59780784c1236b14"
     },
     {
       "id": "ST-A2",
@@ -485,11 +487,13 @@
       "source": "STDB/E1_ST群聊与多角色机制.md",
       "license": "TavernWeave-PolyForm-NC-1.0.0",
       "sourceHash": "2ccd26d08b8ce445e7ba95965d2c094153db2657a591ff85378c88b84f3b93c3",
-      "targetHash": "ced7984c643a01be17aae22223021de04f9b571f31784652965bd6bf59aaddd9",
-      "bytes": 30378,
+      "targetHash": "9662b22c8c49e01860341dc4546773348d58e886e3892b90ce30608b10df4199",
+      "bytes": 35659,
       "redactions": 0,
       "pathRedactions": 0,
-      "credentialRedactions": 0
+      "credentialRedactions": 0,
+      "language": "en",
+      "translatedFromHash": "ced7984c643a01be17aae22223021de04f9b571f31784652965bd6bf59aaddd9"
     },
     {
       "id": "ST-E2",
@@ -500,11 +504,13 @@
       "source": "STDB/E2_消息操作与分支检查点.md",
       "license": "TavernWeave-PolyForm-NC-1.0.0",
       "sourceHash": "36cc59951375c97ea48ed929421076d70cf3b0d99c15626c4321e55127e4b29e",
-      "targetHash": "c87df0ef37985ad35307871a311d8576ffa622c641d567b4a8ff483f3d57a5f1",
-      "bytes": 35910,
+      "targetHash": "7324e695dcf29bd44ad0880d7ecdcf885fec81577cb344e9b85a9f53c1d3d8f7",
+      "bytes": 40480,
       "redactions": 1,
       "pathRedactions": 1,
-      "credentialRedactions": 0
+      "credentialRedactions": 0,
+      "language": "en",
+      "translatedFromHash": "c87df0ef37985ad35307871a311d8576ffa622c641d567b4a8ff483f3d57a5f1"
     },
     {
       "id": "ST-E3",
@@ -1860,8 +1866,8 @@
     },
     {
       "path": "assets/picker/manifest-data.js",
-      "hash": "f50ace7ffe9baeb01052c16fab3ad9a7b355c72668015a57d279d88aa054c847",
-      "bytes": 54815
+      "hash": "15bcd4a366a76c1dbddddd314f8760fcd830e04c2ba4f5ee1e48adffb552405f",
+      "bytes": 55128
     },
     {
       "path": "assets/picker/picker.css",

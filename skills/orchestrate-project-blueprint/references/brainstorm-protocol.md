@@ -1,36 +1,36 @@
-# 脑暴协议
+# Brainstorming Protocol
 
-## 一轮只推进一个相邻方向
+## Advance Only One Adjacent Direction per Round
 
-先恢复已知事实，确定本轮讨论什么、还缺什么，再按共享[主动厘清需求](../../consult-tavernweave-library/references/communication-and-guidance.md#主动厘清需求)决定提问或继续。把结果写回原四态账本，检查本方向是否已到讨论上限。信息充分时直接推进；需要提问时优先 1–2 个必要决策，不必凑数。用户不确定时给出推荐并说明理由。新人按小步骤、入门按小阶段详细解释；熟练和老手也不能省略必要解释。
+Start by recapping the known facts and identifying what to discuss this round and what information is still missing. Then follow the shared [Proactive Requirements Clarification](../../consult-tavernweave-library/references/communication-and-guidance.md#主动厘清需求) guidance to decide whether to ask questions or proceed. Record the outcome in the existing four-state ledger and check whether the current direction has reached its discussion limit. Proceed directly when you have enough information. If questions are needed, prioritize one or two decisions that must be made. Ask fewer if that is all you need. When the user is unsure, recommend an option and explain why. Give detailed explanations one small step at a time for 新人 (Newcomer) and one small phase at a time for 入门 (Beginner). Keep all necessary explanations for 熟练 (Proficient) and 老手 (Veteran) as well.
 
-四态账本：
+Four-state ledger:
 
-- `confirmed`：用户已明确确认，可进入总设计案；
-- `proposed`：Agent 提案，尚未授权；
-- `pending`：缺少选择或证据；
-- `rejected`：已否决并保留理由，避免反复复活。
+- `confirmed`: Explicitly confirmed by the user and eligible for inclusion in the overall design.
+- `proposed`: Proposed by the agent and awaiting authorization.
+- `pending`: A decision or evidence is missing.
+- `rejected`: Rejected. Keep the reason on record so the proposal does not keep resurfacing.
 
-目标、硬限制和候选手段使用同一套状态与来源。合理但未确认的假设保留为 `proposed`；关键事实尚无证据则为 `pending`。用户纠正后更新受影响的决定及后续规格，不另立需求账本。确认过的选择直接沿用，不因切换模块再次采访。
+Use the same statuses and source tracking for goals, hard constraints, and candidate approaches. Record reasonable but unconfirmed assumptions as `proposed` and key facts that still lack evidence as `pending`. When the user makes a correction, update the affected decisions and downstream specifications in the existing ledger. Carry confirmed choices forward without asking the user to make them again when switching modules.
 
-不要把解释性问题、同义选择或纯技术细节包装成多个决策。三席联席共享提问，优先 1–2 个，确有必要时合计最多 4 个，不是每席分别提问。
+Do not present requests for explanation, equivalent choices, or purely technical details as multiple decisions. In a three-seat session, share one set of questions across all three seats. Prioritize one or two questions, with a maximum of four total when genuinely necessary.
 
-## 动态讨论上限
+## Dynamic Discussion Limits
 
-| 方向级别 | 默认轮数 | 适用范围 |
+| Direction Level | Default Rounds | Scope |
 |---|---:|---|
-| peripheral | 1 | 彩蛋、装饰、非核心文案 |
-| standard | 2 | 常规功能、独立页面、次级系统 |
-| core | 3 | 核心循环、状态架构、关键交互 |
-| foundational | 4 | 项目定位、宿主、权威源、迁移策略 |
+| peripheral | 1 | Easter eggs, decorative elements, non-core copy |
+| standard | 2 | Routine features, standalone pages, secondary systems |
+| core | 3 | Core loop, state architecture, key interactions |
+| foundational | 4 | Project positioning, host environment, authoritative source, migration strategy |
 
-任何方向硬上限为 5。达到上限时只能：冻结当前最佳方案、停入 Parking Lot、切换方向，或由用户明确批准 `+1`。不得自动追加。
+Every direction has a hard limit of five rounds. At the limit, the only options are to freeze the best current proposal, move the direction to the Parking Lot, switch directions, or have the user explicitly approve `+1`. Never add rounds automatically.
 
-方向记录至少包含：`id`、`topic`、`level`、`roundLimit`、`roundsUsed`、`status`、`decisionIds`。进入下一轮前先显示剩余额度。
+Each direction’s record must include at least `id`, `topic`, `level`, `roundLimit`, `roundsUsed`, `status`, and `decisionIds`. Show how many rounds remain before starting the next round.
 
-## 防跑偏
+## Stay on Track
 
-- 每轮只允许一个与当前方向直接相邻的新方向；其余记入 Parking Lot。
-- 连续两轮没有新增确认项时，停止继续发散并请求收束选择。
-- 发现规模、宿主或目标改变时，先写变更提案，不静默重写已确认设计。
-- 赞美要指出可复用的具体设计价值；吐槽要指向风险、替代方案或验收方法。
+- Allow only one new direction per round, and it must be directly adjacent to the current direction. Put any others in the Parking Lot.
+- If two consecutive rounds produce no newly confirmed items, stop exploring further options and ask the user to narrow the choices.
+- If the project’s scale, host environment, or goal changes, write a change proposal first. Do not silently rewrite the confirmed design.
+- When praising a design, name a specific strength that can be reused. When criticizing it, point to a risk, an alternative, or a way to check whether it meets the acceptance criteria.

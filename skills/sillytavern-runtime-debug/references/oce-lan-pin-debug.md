@@ -1,10 +1,10 @@
-# OCE 电脑诊断台与同网配对
+# OCE desktop console and local pairing
 
-按 [OCE 0.6.0 的已推送源码](https://github.com/LiarMTTT/ST-Overclocking-Engine/tree/6fda21e5e9b60025e6cc17f0f67ce18fa75852b5) 核对。运行时先确认实际加载的版本。日常统计和高级调试都从同一窗口进入，适用于本机或可信的同一 Wi-Fi / 局域网。手机上的 SillyDroid、浏览器版酒馆均需能直连电脑。云酒馆和公网不提供中继。遇到无法直连、浏览器拦截请求或网页限制跨设备通信时，在 OCE 的「TW 互联 → 本机诊断与日志」导出诊断包，检查内容后再决定是否分享。
+Check the loaded version against [OCE 0.6.0](https://github.com/LiarMTTT/ST-Overclocking-Engine/tree/6fda21e5e9b60025e6cc17f0f67ce18fa75852b5). Daily statistics and advanced debugging share a desktop window. Use the same PC or a trusted LAN / Wi-Fi network. SillyDroid and mobile browsers need a direct route to the PC. No relay is provided for Cloud SillyTavern or public internet deployments. If the browser or the network blocks a direct connection, export a diagnostic bundle under OCE → TW 互联 → 本机诊断与日志. Review the contents before sharing.
 
-## 1. 打开窗口
+## 1. Open the window
 
-电脑需有 Node.js。把 `<skill-root>` 换成本技能的实际目录，路径含空格时用引号括住完整脚本路径。Windows 双击 `scripts/oce-console.cmd`。Agent 在本技能目录运行第一条命令打开窗口，或用第二条只启动本机控制页并打印地址。后两条读取已保存的数字，默认路径为系统临时目录下的 `tw-oce-console/latest-telemetry.json`。可用 `--out-dir` 指定本次运行的独立目录。
+Use a PC with Node.js. Replace `<skill-root>` with this skill’s directory and quote script paths containing spaces. On Windows, double-click `scripts/oce-console.cmd`. From the skill directory, an agent can run the first command to open the app, or the second to print the local control URL. The last two read saved statistics. The default is `tw-oce-console/latest-telemetry.json` in the system temporary directory. Use `--out-dir` for a separate session directory.
 
 ```powershell
 node <skill-root>/scripts/oce-console.mjs
@@ -13,26 +13,26 @@ node <skill-root>/scripts/oce-console.mjs snapshot
 node <skill-root>/scripts/oce-console.mjs snapshot --file "path/to/latest-telemetry.json"
 ```
 
-打开窗口时尚未接收数据。左侧选择「仅本机」或「同一网络」并点「开启接收」。仅本机是默认选项。第二个窗口提示端口被占用时，请先在上个窗口点「停止接收」。
+The receiver starts disabled. Choose local only (the default) or a trusted LAN and click 开启接收. If the port is in use, stop the previous receiver first.
 
-## 2. 日常统计与楼层体检
+## 2. Daily statistics and floor scans
 
-1. 打开酒馆超频引擎 → TW 互联。同一电脑只填 6 位配对码，手机还需填诊断台显示的电脑 IPv4 地址。默认接收端口为 18920。无需在手机上安装后端插件。
-2. 连接后，实时性能区自动更新。把角色卡前端滚入酒馆视口，进入「前端体检」。普通扫描持续 3 秒。选择「边操作边测」可在面板收起后操作 5 秒，再点浮条返回。
-3. 左栏「代码声明」来自可读的内联脚本。右栏「运行观测」只反映采样窗口内的新任务和浏览器能归属的耗时。既有定时器可能只在左栏出现。短周期和未观测到清理都是复查线索。保留楼层会增加内存占用。
-4. 点「发送至 TW」后，电脑按提示和耗时排序。可按楼层、访问情况、页面状态和提示筛选，或导出统计。停止接收后可继续查看，新开接收会清空窗口的上一轮结果。磁盘文件记录最近一次接收时间，读取时请核对是否属于本次测试。
-5. 日常统计只收性能数字、楼层编号、计数、时间与固定状态。它不接收聊天正文、脚本、日志或截图，也不向手机发调试指令。配对码只在当前会话使用，不写入统计。请勿在截图或报告里公开配对码。
+1. Open OCE → TW 互联. On the same PC, enter just the 6-digit PIN. On a phone also enter the PC IPv4 address displayed in the console. The default receiver port is 18920. No phone backend plugin is needed.
+2. Performance metrics update automatically after pairing. Scroll the rolecard frontend into view and open 前端体检. A regular scan lasts 3 seconds. 边操作边测 collapses the panel for a 5-second interactive sample. Click the floating indicator to return.
+3. The code column uses readable inline scripts. The runtime column covers new registrations during the sample and timings attributable by the browser. Existing intervals may appear only in code. Treat short periods and missing cleanup as clues. Pinning a floor increases memory usage.
+4. Click 发送至 TW to send the report manually. The PC sorts by findings and cost. Filter by floor, access, state or finding and export the statistics. Stopping preserves the view. A new receiver clears the previous view. Check the saved timestamp before attributing the latest disk snapshot to a specific run.
+5. The 日常统计 profile accepts numeric performance readings, floor IDs, counts, timestamps and fixed statuses. It accepts no chat text, scripts, logs or screenshots and sends no diagnostic commands. The PIN stays out of the snapshot. Keep it out of reports and screenshots.
 
-## 3. 高级调试与超频开关对比
+## 3. Advanced debugging and OCE on/off comparisons
 
-1. 先停止当前接收。在电脑选「高级调试」，检查仅本机或同网范围。获得同意后勾选接收本次调试日志，再开启接收。每次重开都需要重新确认、重新配对。
-2. 在 OCE → TW 互联 → 高级调试工具勾选「允许配对旧版日志接收器」，输入新配对码。这里的“旧版”是 OCE 0.6.0 对日志协议的界面称呼。配对后日志会同步，可能含私人内容。
-3. 复现遮挡或错位后，获准再在酒馆点「抓取当前画面」。电脑会分别显示截图和布局文件的接收时间。只有布局时不能声称收到了截图。
-4. 对比前先保存草稿和卡内进度。获得开关切换和画面采集许可后，在酒馆点「对比开关前后性能」。电脑并排展示原生与开启超频的平均帧率、节点、内嵌页面及负载估算。设备热状态没有读数时写未知。记录同一设备、场景和操作，不能把估算当温度。
-5. 高级调试文件存入电脑显示的独立 `advanced-*` 目录。`latest-telemetry.json` 可能含日志。`latest-screenshot.png`、`latest-layout-map.json` 和 `latest-ab-report.json` 按实际收到的内容生成。停止接收后结果仍能查看。可选后端的日志同步有独立开关。
+1. Stop reception before switching. Choose 高级调试 and check the network scope. Obtain consent for this run's logs, tick the acknowledgement, then start. Each new session needs fresh consent and pairing.
+2. In OCE → TW 互联 → 高级调试工具 select 允许配对旧版日志接收器, then enter the new PIN. This is the name OCE 0.6.0 uses for its log protocol. Pairing starts log transfer. Logs may contain private data.
+3. After reproducing a layout issue, get permission and choose 抓取当前画面 in OCE. The PC shows separate receipt times for the screenshot and layout. A layout alone does not establish that an image arrived.
+4. Save edits and in-card progress. After approval for switching and screen capture, click 对比开关前后性能 in OCE. Compare average FPS, DOM nodes, live frames and estimated load in the same scenario. A missing hardware thermal reading remains unknown. Load scores cannot establish temperature.
+5. Use the new `advanced-*` folder shown by the PC. Its `latest-telemetry.json` may contain logs. Check for `latest-screenshot.png`, `latest-layout-map.json` and `latest-ab-report.json` individually. Stopping keeps the latest view. Optional backend logging has its own switch.
 
-## 4. 交给 Agent 读取
+## 4. Agent readback
 
-顶部「导出统计」只包含允许的性能与楼层字段。用 `node <skill-root>/scripts/oce-console.mjs snapshot --file "path/to/oce-lifecycle-snapshot.json"` 可读窗口导出物，也可指定本次 `latest-telemetry.json`。不指定文件时读日常统计的上次落盘结果。核对接收时间与体检采样时间，不能把旧记录当成本次表现。该命令不会打印原始日志、配对码或截图。
+导出统计 exports only supported metrics and floor fields. Run `node <skill-root>/scripts/oce-console.mjs snapshot --file "path/to/oce-lifecycle-snapshot.json"` for the downloaded file or point it to a specific `latest-telemetry.json`. The default reads the last daily statistics file. Check both reception and scan times. The command omits raw logs, PINs and images.
 
-保留已有的 `scripts/oce-lan-bridge.mjs` 高级命令行入口供已授权的工作流使用。它和窗口默认共用 18920 端口，需要先停止另一端。不要分享会话文件。若只需性能或楼层数据，请用日常统计。
+The existing `scripts/oce-lan-bridge.mjs` CLI remains available for authorized advanced workflows. Stop the other receiver before using the same default port 18920. Keep session files private. Use daily statistics for performance and floor-only work.

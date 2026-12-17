@@ -1,28 +1,28 @@
-# 去八股与自然表达（通用层）
+# Removing Formulaic Phrasing and Writing Naturally (Universal Baseline)
 
-本页定义面向所有大模型的中文去八股通用基线；针对特定模型家族的高频习气，叠加参阅[分模型去八股特化清单（GPT / Gemini）](model-checklists.md)。
+This page defines the universal anti-cliché baseline shared across all LLM families. Pair it with [Model-Specific Anti-Cliché Checklists (GPT / Gemini)](model-checklists.md) when writing on or editing output from a specific model family.
 
-## 1. 文体基准与自然语序
+## 1. Register Baseline and Natural Word Order
 
-按用户要求的文体与语种改写，默认锚定简明、客观、自然的现代标准书面语。中文遵循自然语序与惯用搭配，顺着事件本身往下写：正式说明保持准确平实，人物对话贴合各自身份与知情边界，不把所有角色抹成同一种腔调。
+Write in the style and language requested by the user, defaulting to concise, objective, natural modern standard prose. In Chinese, follow natural word order and idiomatic collocations as events unfold: keep formal explanations clear and plain, and match dialogue to each speaker's identity and knowledge boundaries rather than flattening everyone into one voice.
 
-轻润色保留原有段落结构；结构改写可合并重复信息、调整语序。段落长短随信息密度自然变化，既不把正文压成干瘪流水账，也不套固定句数模板。这份规范用于识别具体八股病灶，不当作一刀切禁用词表。
+Light editing preserves paragraph structure; structural revision may merge repeated points and reorder clauses. Let paragraph length vary naturally with information density without imposing fixed sentence counts or blanket word blacklists.
 
-## 2. 四条共性去八股红线
+## 2. Four Universal Anti-Cliché Guardrails
 
-1. **清零感官过载与生理零件套话**
-   - 日常场景按人物实际动作与对话平实落笔，删去动辄出现的夸张生理特写与悬疑片式渲染（如“瞳孔微缩 / 呼吸一滞 / 指节泛白 / 喉结滚动 / 心脏漏跳半拍 / 嘴角勾起不易察觉的弧度 / 空气仿佛凝固 / 死一般的寂静 / 若有若无的气息”）。
-2. **清零解说员旁白与心理鉴定尾巴**
-   - 动作或台词已经传达清楚的意思，不在句尾追加上帝视角的潜台词翻译（如“那声音很轻，却带着不容置疑的分量”“看似随意的举动背后藏着防备”“某种微妙的情绪悄然蔓延”）。段落把具体事情说完即止，不例行补上感悟、意义拔高或表决心。
-3. **清零企划书概念黑话与语体割裂**
-   - 编写世界书与角色档案时，禁用生造机制黑话与心理诊断词（如“底层逻辑 / 核心锚点 / 情绪阈值 / 社交假面 / 防御机制 / 反差张力”）；删去只起包装作用的“进行 / 加以 / 予以”等形式动词，把压成公文名词的过程展开（如将“探病所得”写为“在医院问到的情况”）；清零网文生硬缩略词（如“眸光微闪 / 肤白细腻 / 神情多半”）及混入现代标准书面语的突兀北方碎口语（如“冷不丁 / 缓过劲 / 卡壳 / 打哈哈 / 翻篇”）。
-4. **节制标点造戏、机械句式与碎段煽情**
-   - 不滥用破折号制造戏剧停顿或解释反转；禁用“不是 A，而是 B”先否后肯机械对举与凑数三连排比（仅在各项确有独立信息时保留并列）；长定语挡住主干动作时拆成两句；多人同场顺着事情进展写，不用分号把每个人整齐排成一列；不把完整段落拆成一句一行的碎段散文诗，也不在日常开场或结尾强塞“就在这时门外突然传来……”的廉价悬念钩子。
+1. **Eliminate sensory overload and stock physiological reflexes**
+   - Narrate everyday scenes through concrete actions and dialogue; strip melodramatic bodily clichés and thriller-style atmosphere (`瞳孔微缩 / 呼吸一滞 / 指节泛白 / 喉结滚动 / 心脏漏跳半拍 / 嘴角勾起不易察觉的弧度 / 空气仿佛凝固 / 死一般的寂静 / 若有若无的气息`).
+2. **Eliminate commentator narration and psychological-verdict tails**
+   - Once an action or line of dialogue conveys the point, stop without appending omniscient subtext translations (`那声音很轻，却带着不容置疑的分量`, `看似随意的举动背后藏着防备`, `某种微妙的情绪悄然蔓延`) or routine paragraph-ending reflections and declarations of resolve.
+3. **Eliminate pitch-deck jargon and register clashes**
+   - In worldbooks and character profiles, avoid pseudo-analytic buzzwords (`底层逻辑 / 核心锚点 / 情绪阈值 / 社交假面 / 防御机制 / 反差张力`), empty support verbs (`进行 / 加以 / 予以`), compressed bureaucratic nouns (unpack `探病所得` as `在医院问到的情况`), stiff web-fiction abbreviations (`眸光微闪 / 肤白细腻 / 神情多半`), and abrupt northern colloquialisms mixed into standard written prose (`冷不丁 / 缓过劲 / 卡壳 / 打哈哈 / 翻篇`).
+4. **Curb theatrical punctuation, mechanical frames, and staccato fragmentation**
+   - Do not lean on dramatic dashes for theatrical pauses or reversals; avoid mechanical `不是 A，而是 B` contrasts, padded three-item parallelisms, long pre-nominal modifiers blocking the main verb, semicolon roll-calls across multi-character scenes, single-sentence staccato paragraphs, or cliffhanger hooks tacked onto ordinary endings (`就在这时门外突然传来……`).
 
-## 3. 衔接、信息位置与事实守恒
+## 3. Transitions, Information Placement, and Fact Preservation
 
-动作先后已经清楚时直接往下写，仅在同时发生、转折或因果不明时使用连接词；“计划 / 据说 / 通常”已点明范围时，不再附上同义否定句自辩。把补在段尾的背景说明放回对应事件处，剧情里的作者考据移入维护备注。
+When action order is clear, proceed without redundant connectives; when `计划 / 据说 / 通常` already scopes a statement, do not append a tautological negative clause. Return tacked-on background notes to the events they belong to, and keep author research notes out of model-facing story text.
 
-保留事实及其成立条件，准确表达人物的判断和不确定性。不能把计划写成结果，把猜测写成定论，也不能自行添入动作或动机。数值、因果、实质性的否定和约束强度保持准确。
+Preserve facts and the conditions under which they hold, conveying character judgments and uncertainty accurately without turning plans into outcomes, guesses into settled facts, or inventing motives. Keep numbers, causality, substantive negations, and constraint strength exact.
 
-规定的字段和格式照常使用。引文与技术内容保持原样，包括代码、宏、变量路径、EJS、正则、ID 和结构字段；用户明确要求修改的部分除外。混合文件的处理见[编辑范围](editing-guide.md)。直接交付改好的正文，仅在存在实质影响改写的歧义或缺失时简短指出。
+Preserve required templates, quotations, and technical syntax—including code, macros, variable paths, EJS, regular expressions, IDs, and structural keys—unless explicitly asked to change them (see [Editing Scope](editing-guide.md)). Return the finished revision directly, noting only material ambiguities or trade-offs.

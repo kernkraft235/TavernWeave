@@ -1,26 +1,26 @@
-# 蓝图体量与权威链
+# Blueprint Scale and Chain of Authority
 
-## 选择蓝图规模
+## Choosing the Blueprint Scale
 
-这里选择的是项目文档的组织规模，不是用户的新手程度，也不会修改新人/入门/熟练/老手引导挡位。向用户解释每种规模会增加哪些文档和维护工作，再按实际项目需要选择。
+This choice determines how the project documentation is organized. It does not reflect how new the user is and does not change their guidance level (Newcomer / Beginner / Proficient / Veteran). Explain to the user what documentation and maintenance each scale adds, then choose based on the project’s actual needs.
 
-| 档位 | 条件 | 上限 |
+| Tier | Criteria | Limits |
 |---|---|---|
-| `single-blueprint` | 单一宿主、单一主循环、少量组件，可在一个实施文件中清晰追踪 | 深度 1，子蓝图 0 |
-| `blueprint-set` | 多领域但仍是一个产品，存在独立交付物与验收门 | 深度 2，直属领域蓝图最多 5 |
-| `program-blueprint-set` | RPN 重置版一类多宿主、多阶段、长期迁移工程 | 深度 3，直属蓝图最多 9 |
+| `single-blueprint` | A single host, a single main loop, and a few components that can be tracked clearly in one implementation document | Depth 1, no sub-blueprints |
+| `blueprint-set` | One product spanning multiple domains, with independent deliverables and acceptance gates | Depth 2, up to 5 direct domain blueprints |
+| `program-blueprint-set` | A long-term migration project spanning multiple hosts and phases, such as the RPN reset edition | Depth 3, up to 9 direct blueprints |
 
-文件数量不是升级理由。只有当一个领域同时拥有独立边界、独立交付物、独立验证门，并且主蓝图已无法清楚容纳时，才提取子蓝图。
+File count is not a reason to move up a tier. Extract a sub-blueprint only when a domain has its own boundary, its own deliverables, and its own verification gate, and the main blueprint can no longer cover it clearly.
 
-## 权威层级
+## Authority Hierarchy
 
-1. 总设计案：目标、非目标、项目类型、用户价值、系统边界和四态决策；
-2. 蓝图或蓝图索引：阶段顺序、依赖、退出条件、证据；
-3. 领域蓝图：只描述一个领域的可交付执行合同；
-4. `NEXT.md`：当前事实、活动阶段、最近证据、下一道门。
+1. Overall design — goals, non-goals, project type, value to users, system boundaries, and four-state decisions.
+2. Blueprint or blueprint index — phase order, dependencies, exit conditions, and evidence.
+3. Domain blueprint — describes only the execution contract for delivering the work of a single domain.
+4. `NEXT.md` — current facts, the active phase, the latest evidence, and the next gate.
 
-总设计案回答“做什么和为什么”，蓝图回答“按什么边界做到什么证据”，`NEXT.md` 回答“现在从哪里继续”。不得互相复制成三个版本的同一大文档。
+The overall design answers “What are we doing and why?” The blueprint answers “What boundaries govern the work, and what evidence must it produce?” `NEXT.md` answers “Where do we pick up now?” Do not duplicate their contents across three versions of the same large document.
 
-## 渐进提取
+## Progressive Extraction
 
-蓝图集初始化时只创建索引，不创建空白 BP-01…BP-09。到达驾驶员确认门后按需提取。子蓝图 ID 一旦分配不得通过重排改义；废弃时保留状态与替代项。
+When initializing a blueprint set, create only the index. Do not create blank BP-01…BP-09 files. Once the driver confirmation gate is reached, extract sub-blueprints as needed. Once a sub-blueprint ID is assigned, do not change what it refers to by reordering the blueprints. When retiring a sub-blueprint, retain its status and its replacement.
